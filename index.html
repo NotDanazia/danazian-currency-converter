@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="Official currency conversion reference interface of the Central Bank of Danazia.">
+  <title>Currency Converter | Central Bank of Danazia</title>
+  <link rel="preconnect" href="https://api.frankfurter.dev">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="identity" href="#" aria-label="Central Bank of Danazia home">
+        <div class="emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M7 40h34M11 36h26M13 33V19h22v14M9 18h30L24 7 9 18Z" />
+            <path d="M18 22v9m6-9v9m6-9v9" />
+          </svg>
+        </div>
+        <div>
+          <span class="institution">CENTRAL BANK OF DANAZIA</span>
+          <span class="institution-subtitle">OFFICIAL CURRENCY SERVICES</span>
+        </div>
+      </a>
+      <div class="header-meta">
+        <span class="status-dot"></span>
+        <span>REFERENCE EXCHANGE RATES</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">CURRENCY INFORMATION &amp; CONVERSION</p>
+      <h1>Currency Converter</h1>
+      <p class="intro-copy">Convert the Danazian rifta into foreign currencies using the official reference rate and current market exchange rates.</p>
+    </section>
+
+    <section class="converter-layout" aria-label="Currency converter">
+      <div class="converter-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">CONVERSION TOOL</p>
+            <h2>Calculate an amount</h2>
+          </div>
+          <span class="official-tag">REFERENCE SERVICE</span>
+        </div>
+
+        <div class="field-group">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" min="0" step="any" value="1000" inputmode="decimal">
+        </div>
+
+        <div class="currency-fields">
+          <div class="field-group">
+            <label for="fromCurrency">From</label>
+            <select id="fromCurrency">
+              <option value="DNR">DNR — Danazian Rifta</option>
+            </select>
+          </div>
+          <button id="swapButton" class="swap-button" type="button" aria-label="Swap currencies" title="Swap currencies">
+            <span aria-hidden="true">⇅</span>
+          </button>
+          <div class="field-group">
+            <label for="toCurrency">To</label>
+            <select id="toCurrency">
+              <option value="CAD">CAD — Canadian Dollar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-panel" aria-live="polite">
+          <p class="result-label">CONVERTED AMOUNT</p>
+          <div class="result-line">
+            <output id="result">10.53</output>
+            <span id="resultCode">CAD</span>
+          </div>
+          <p id="resultName" class="result-name">Canadian Dollar</p>
+        </div>
+
+        <div class="rate-details">
+          <div>
+            <span class="detail-label">Exchange rate</span>
+            <strong id="rateText">1 DNR = 0.010526 CAD</strong>
+          </div>
+          <div>
+            <span class="detail-label">Rate date</span>
+            <strong id="rateDate">Loading…</strong>
+          </div>
+        </div>
+        <p id="message" class="message" role="status">Loading currency data…</p>
+      </div>
+
+      <aside class="reference-card">
+        <div class="reference-icon" aria-hidden="true">R</div>
+        <p class="eyebrow">DANAZIAN CURRENCY</p>
+        <h2>Danazian Rifta</h2>
+        <div class="code-display">DNR</div>
+        <p class="reference-copy">The official currency reference used by this converter.</p>
+        <div class="reference-rate">
+          <span>Fixed reference rate</span>
+          <strong>1 CAD = 95 DNR</strong>
+        </div>
+        <div class="reference-note">
+          <span class="note-mark">i</span>
+          <p>The DNR reference rate is configured as 95 DNR per Canadian dollar. Other currencies are calculated through CAD using external reference rates.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="information-strip">
+      <div class="info-item">
+        <span class="info-number">01</span>
+        <div><h3>Reference-based</h3><p>DNR uses the fixed reference rate set for the Danazian rifta.</p></div>
+      </div>
+      <div class="info-item">
+        <span class="info-number">02</span>
+        <div><h3>International rates</h3><p>Foreign currencies are sourced from an external exchange-rate service.</p></div>
+      </div>
+      <div class="info-item">
+        <span class="info-number">03</span>
+        <div><h3>For information</h3><p>Displayed conversions are indicative and are not transaction or bank rates.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> CENTRAL BANK OF DANAZIA</span>
+      <span>Currency reference and information service</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
